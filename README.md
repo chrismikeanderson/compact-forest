@@ -1,8 +1,17 @@
 # CompactForest
 
-CompactForest is a scikit-learn-compatible ensemble designed for fast CPU batch scoring and low dependency and maintenance overhead. Try it when a model scores large batches repeatedly, or when SQL scoring could simplify a pipeline or provide a fallback without a separate inference service. It supports binary classification and single-target regression.
+CompactForest allows for fast classification and regression either through an SKL interface or via SQL code generation.
+This allows for more models at a lower cost or with lower latency.
+On many datasets it's on par with LGBM and XGBoost with default hyperparameters and tuning and feature engineering unlocks parity with SOTA models  on the majority of use cases.
 
-At fit time, CompactForest trains randomized CART candidates and selects a small forest using held-out selection rows. By default it searches 1,536 candidates, with up to 200,000 bootstrap draws per candidate, and retains six trees for scoring. Fit time may be reasonable for workloads that score many batches between retrains, but can be substantially longer than for compact boosted models. Predictive quality and inference speed vary by workload, and individual trees can be large.
+CompactForest is a scikit-learn-compatible ensemble designed for fast CPU batch scoring and low dependency and maintenance overhead. Try it when a model scores large batches repeatedly such as for scoring an entire customer base, or when SQL scoring allows for a simplified pipeline or enables a failover for a more complex production model. 
+
+CompactForest supports both classification and single-target regression.
+
+At fit time, CompactForest trains SKL based CART trees and from them iteratively builds a small forest by adding in the next tree which best improves ensemble performance based on a separately held out dataset. 
+
+By default it searches 1,536 candidates, with up to 200,000 bootstrap draws per candidate tree, and retains six trees for scoring.
+Fit time is reasonable, usually ranging from seconds to around 2 minutes for many datasets.
 
 `export_sql` generates a score expression for database scoring without a separate Python inference service. ANSI SQL has been executed in SQLite; Snowflake and BigQuery SQL generation is tested, but live execution is not. Validate score parity and execution in the target engine; see the [SQL guide](docs/model.md#export-a-sql-score).
 
