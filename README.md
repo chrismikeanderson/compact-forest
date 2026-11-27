@@ -14,6 +14,8 @@ By default it searches 1,536 candidates, with up to 200,000 bootstrap draws per 
 Fit time is reasonable, usually ranging from seconds to around 2 minutes for many datasets.
 
 `export_sql` generates a score expression for database scoring without a separate Python inference service. ANSI SQL has been executed in SQLite; Snowflake and BigQuery SQL generation is tested, but live execution is not. Validate score parity and execution in the target engine; see the [SQL guide](docs/model.md#export-a-sql-score).
+For the use case of "have a fallback for 100 different models" this can be particularly useful as it allows a single SQL script of DBT job to handle billions of inferences in a reasonably quick time span without the need to manage ML environments, manage packages, support data ingress / egress across environments or settings, etc. 
+
 
 CompactForest accepts dense numeric or boolean features, including missing values. It does not support multiclass classification, native categorical or sparse inputs, GPU prediction, or sample weights.
 
