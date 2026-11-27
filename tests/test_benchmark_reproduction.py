@@ -56,7 +56,7 @@ class ReproductionTests(unittest.TestCase):
         reference = Path(__file__).resolve().parents[1] / 'benchmark-public.json'
         self.assertEqual(reproduction.REFERENCE, reference)
         with TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             (root / 'benchmark-reproduced.json').write_bytes(reference.read_bytes())
             with patch.object(reproduction, 'DATA', root), \
                  patch.object(reproduction, 'prepare'), patch.object(reproduction.subprocess, 'run') as run, \
@@ -75,7 +75,7 @@ class ReproductionTests(unittest.TestCase):
         import reproduce_public as reproduction
 
         with TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             reference = reproduction.REFERENCE.read_bytes()
             legacy = root / 'benchmark-reproduced.json'
             legacy.write_bytes(b'old checkpoint')
