@@ -1,0 +1,7 @@
+include AGENTS.md CONTRIBUTING.md
+include benchmark-public.json benchmark-scaling.json
+include benchmark-public-20261125.json benchmark-scaling-20261125.json
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include scripts *.py *.R
+recursive-include tests test_*.py

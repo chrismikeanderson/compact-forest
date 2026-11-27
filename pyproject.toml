@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compact-forest"
+version = "0.2.0"
+description = "Small, validation-selected forests of scikit-learn decision trees."
+authors = [{name = "Christopher Anderson"}]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scikit-learn>=1.9.0", "scipy>=1.8", "joblib>=1.2"]
+
+[project.optional-dependencies]
+benchmark = ["pandas", "lightgbm>=4.4", "xgboost"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

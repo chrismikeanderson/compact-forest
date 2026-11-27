@@ -1,0 +1,17 @@
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 2) stop('Usage: Rscript prepare_benchmark_data.R <extracted-data-dir> <output-dir>')
+input <- args[[1]]
+output <- args[[2]]
+if (as.character(getRversion()) != '4.4.2') stop('R 4.4.2 is required for the recorded export.')
+dir.create(output, recursive = TRUE, showWarnings = FALSE)
+load(file.path(input, 'Pima.tr.rda'))
+load(file.path(input, 'Pima.te.rda'))
+load(file.path(input, 'nlschools.rda'))
+load(file.path(input, 'cpus.rda'))
+load(file.path(input, 'fgl.rda'))
+load(file.path(input, 'diamonds.rda'))
+write.csv(rbind(Pima.tr, Pima.te), file.path(output, 'pima.csv'), row.names = FALSE)
+write.csv(nlschools, file.path(output, 'schools.csv'), row.names = FALSE)
+write.csv(cpus, file.path(output, 'cpu.csv'), row.names = FALSE)
+write.csv(fgl, file.path(output, 'glass.csv'), row.names = FALSE)
+write.csv(diamonds, file.path(output, 'diamonds.csv'), row.names = FALSE)

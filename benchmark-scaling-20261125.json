@@ -1,0 +1,3537 @@
+{
+  "benchmark": "CompactForest public predict/predict_proba synthetic scaling",
+  "created_utc": "2026-11-26T05:33:02.026077+00:00",
+  "fingerprint_sha256": "f11cd7a33a0e7477884b53443015f4a97f28a06c922a169f8cda2cb9f6501cd8",
+  "source_sha256": {
+    "src/compact_forest/_forest.py": "d72f18f7a1d787925437681f2301c022a92cd329d3537525ff1656c36ee829d0",
+    "scripts/benchmark_scaling.py": "fbb041a62fa50effed76b4de272ee1ae6dab57dcd9fd13f41ec8e23fe2369c2e"
+  },
+  "seed": 20261124,
+  "input": "independent uniform float32 values; 20 or 100 features",
+  "rows": [
+    1,
+    1000,
+    100000,
+    500000,
+    1000000,
+    2000000
+  ],
+  "worker_requests": [
+    1,
+    8,
+    12,
+    20
+  ],
+  "worker_label": "actual heuristic worker count from _prediction_workers",
+  "fit": {
+    "n_samples": 4000,
+    "n_candidates": 24,
+    "n_jobs": 1,
+    "random_state": 20261124
+  },
+  "warmup_calls_per_setting": 1,
+  "timing_repeats": 3,
+  "measurement_order": "rotated by requested worker count each repeat",
+  "memory": {
+    "metric": "Windows process lifetime peak working set",
+    "measurement_scope": "entire benchmark process lifetime; cumulative high-water mark",
+    "peak_working_set_bytes": 1090908160
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+    "available_cpus": 20,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+        "version": "0.3.34.237.2",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "vcomp",
+        "filepath": "vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "results": [
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.460006210952997e-05,
+        7.95999076217413e-05,
+        7.800001185387373e-05
+      ],
+      "median_seconds": 7.95999076217413e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.470002260059118e-05,
+        8.370005525648594e-05,
+        8.109991904348135e-05
+      ],
+      "median_seconds": 8.370005525648594e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.509994950145483e-05,
+        8.459994569420815e-05,
+        8.220004383474588e-05
+      ],
+      "median_seconds": 8.459994569420815e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.929998148232698e-05,
+        8.140003774315119e-05,
+        8.180004078894854e-05
+      ],
+      "median_seconds": 8.180004078894854e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00014939997345209122,
+        0.0001390998950228095,
+        0.00015360000543296337
+      ],
+      "median_seconds": 0.00014939997345209122,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00014479993842542171,
+        0.00014379993081092834,
+        0.0001444999361410737
+      ],
+      "median_seconds": 0.0001444999361410737,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00014300004113465548,
+        0.00014110002666711807,
+        0.0001420000335201621
+      ],
+      "median_seconds": 0.0001420000335201621,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00014190003275871277,
+        0.00014340004418045282,
+        0.00014190003275871277
+      ],
+      "median_seconds": 0.00014190003275871277,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.01246449991595,
+        0.012457499979063869,
+        0.012643599999137223
+      ],
+      "median_seconds": 0.01246449991595,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.009932899964042008,
+        0.008954099961556494,
+        0.009988500038161874
+      ],
+      "median_seconds": 0.009932899964042008,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00933709996752441,
+        0.008964200038462877,
+        0.0091862000990659
+      ],
+      "median_seconds": 0.0091862000990659,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.008906199946068227,
+        0.0079060000134632,
+        0.00898729998152703
+      ],
+      "median_seconds": 0.008906199946068227,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.06569119996856898,
+        0.06497299997135997,
+        0.062191100092604756
+      ],
+      "median_seconds": 0.06497299997135997,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.02879950008355081,
+        0.030040399986319244,
+        0.02939629997126758
+      ],
+      "median_seconds": 0.02939629997126758,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.02461109997238964,
+        0.02595320006366819,
+        0.02599790005479008
+      ],
+      "median_seconds": 0.02595320006366819,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.024212599964812398,
+        0.024860600009560585,
+        0.024123799987137318
+      ],
+      "median_seconds": 0.024212599964812398,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1286620000610128,
+        0.12820529995951802,
+        0.12691259989514947
+      ],
+      "median_seconds": 0.12820529995951802,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.055876500089652836,
+        0.057586600072681904,
+        0.053611400071531534
+      ],
+      "median_seconds": 0.055876500089652836,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.051902899984270334,
+        0.0504632000811398,
+        0.05076430004555732
+      ],
+      "median_seconds": 0.05076430004555732,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05273510003462434,
+        0.045876899966970086,
+        0.050218500080518425
+      ],
+      "median_seconds": 0.050218500080518425,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.25064079998992383,
+        0.2552899000002071,
+        0.2577210000017658
+      ],
+      "median_seconds": 0.2552899000002071,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.10310039995238185,
+        0.0993362000444904,
+        0.10180730000138283
+      ],
+      "median_seconds": 0.10180730000138283,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.10389679996296763,
+        0.10009630001150072,
+        0.10138460004236549
+      ],
+      "median_seconds": 0.10138460004236549,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.09555309999268502,
+        0.10097740008495748,
+        0.09796160005498677
+      ],
+      "median_seconds": 0.09796160005498677,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00015350000467151403,
+        0.00014500005636364222,
+        0.00014460005331784487
+      ],
+      "median_seconds": 0.00014500005636364222,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.000152299995534122,
+        0.00015710003208369017,
+        0.00014889996964484453
+      ],
+      "median_seconds": 0.000152299995534122,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0001514999894425273,
+        0.00015189999248832464,
+        0.00014739995822310448
+      ],
+      "median_seconds": 0.0001514999894425273,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0001490999711677432,
+        0.00014920008834451437,
+        0.00014779996126890182
+      ],
+      "median_seconds": 0.0001490999711677432,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0003652001032605767,
+        0.00034660007804632187,
+        0.00034460006281733513
+      ],
+      "median_seconds": 0.00034660007804632187,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00036310008727014065,
+        0.0003575000446289778,
+        0.00034799997229129076
+      ],
+      "median_seconds": 0.0003575000446289778,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00036750000435858965,
+        0.0003529000096023083,
+        0.00035900005605071783
+      ],
+      "median_seconds": 0.00035900005605071783,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0003594000590965152,
+        0.0003515001153573394,
+        0.00035310001112520695
+      ],
+      "median_seconds": 0.00035310001112520695,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.03503989998716861,
+        0.034354500006884336,
+        0.03512099990621209
+      ],
+      "median_seconds": 0.03503989998716861,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.022433599922806025,
+        0.0209424999775365,
+        0.023882299894466996
+      ],
+      "median_seconds": 0.022433599922806025,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.02235750004183501,
+        0.022095800028182566,
+        0.02081670006737113
+      ],
+      "median_seconds": 0.022095800028182566,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.020929799997247756,
+        0.02131149999331683,
+        0.02157199999783188
+      ],
+      "median_seconds": 0.02131149999331683,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.17104859999381006,
+        0.16793480003252625,
+        0.16597620001994073
+      ],
+      "median_seconds": 0.16793480003252625,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07102280005346984,
+        0.06512359995394945,
+        0.07166990009136498
+      ],
+      "median_seconds": 0.07102280005346984,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.06037490000016987,
+        0.0597710000583902,
+        0.06375519989524037
+      ],
+      "median_seconds": 0.06037490000016987,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05825490003917366,
+        0.05794860003516078,
+        0.05802980007138103
+      ],
+      "median_seconds": 0.05802980007138103,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.34848339995369315,
+        0.34579990000929683,
+        0.3383863000199199
+      ],
+      "median_seconds": 0.34579990000929683,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.13320759998168796,
+        0.14116799994371831,
+        0.12552929995581508
+      ],
+      "median_seconds": 0.13320759998168796,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.12632589996792376,
+        0.13138139992952347,
+        0.132152899983339
+      ],
+      "median_seconds": 0.13138139992952347,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.13488479994703084,
+        0.13872899999842048,
+        0.12300230003893375
+      ],
+      "median_seconds": 0.13488479994703084,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.6872893000254408,
+        0.7459956000093371,
+        0.6909722000127658
+      ],
+      "median_seconds": 0.6909722000127658,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.2604697000933811,
+        0.2664880999363959,
+        0.24222709995228797
+      ],
+      "median_seconds": 0.2604697000933811,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.28945430007297546,
+        0.29043819999787956,
+        0.26821280003059655
+      ],
+      "median_seconds": 0.28945430007297546,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.27310059999581426,
+        0.2591336000477895,
+        0.2535179000115022
+      ],
+      "median_seconds": 0.2591336000477895,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.330001194030046e-05,
+        8.140003774315119e-05,
+        8.17000400274992e-05
+      ],
+      "median_seconds": 8.17000400274992e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.619995787739754e-05,
+        8.700008038431406e-05,
+        8.459994569420815e-05
+      ],
+      "median_seconds": 8.619995787739754e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.739996701478958e-05,
+        8.899997919797897e-05,
+        8.470006287097931e-05
+      ],
+      "median_seconds": 8.739996701478958e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        8.549995254725218e-05,
+        8.719996549189091e-05,
+        8.549995254725218e-05
+      ],
+      "median_seconds": 8.549995254725218e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00015719991642981768,
+        0.00015480001457035542,
+        0.00014919997192919254
+      ],
+      "median_seconds": 0.00015480001457035542,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0001556000206619501,
+        0.0001525001134723425,
+        0.00015380000695586205
+      ],
+      "median_seconds": 0.00015380000695586205,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00015580002218484879,
+        0.00015199999324977398,
+        0.00015360000543296337
+      ],
+      "median_seconds": 0.00015360000543296337,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00015259999781847,
+        0.000152900000102818,
+        0.00015139998868107796
+      ],
+      "median_seconds": 0.00015259999781847,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.015142600052058697,
+        0.015278700040653348,
+        0.016013399930670857
+      ],
+      "median_seconds": 0.015278700040653348,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.010119899990968406,
+        0.009807000053115189,
+        0.010282999952323735
+      ],
+      "median_seconds": 0.010119899990968406,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.008762800018303096,
+        0.01001710002310574,
+        0.012007799930870533
+      ],
+      "median_seconds": 0.01001710002310574,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.010029400000348687,
+        0.01021259999834001,
+        0.009868700057268143
+      ],
+      "median_seconds": 0.010029400000348687,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07528129999991506,
+        0.07534830004442483,
+        0.07492290006484836
+      ],
+      "median_seconds": 0.07528129999991506,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.032769700046628714,
+        0.029877200024202466,
+        0.03240270004607737
+      ],
+      "median_seconds": 0.03240270004607737,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.02558140002656728,
+        0.02540629997383803,
+        0.02724520000629127
+      ],
+      "median_seconds": 0.02558140002656728,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.025828000041656196,
+        0.024965699994936585,
+        0.02521860005799681
+      ],
+      "median_seconds": 0.02521860005799681,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1483850999502465,
+        0.15056999993976206,
+        0.15686860005371273
+      ],
+      "median_seconds": 0.15056999993976206,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.053769599995575845,
+        0.053707399987615645,
+        0.05243240005802363
+      ],
+      "median_seconds": 0.053707399987615645,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.04929009999614209,
+        0.04853859997820109,
+        0.06655510002747178
+      ],
+      "median_seconds": 0.04929009999614209,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.04673130006995052,
+        0.04778759996406734,
+        0.06288860004860908
+      ],
+      "median_seconds": 0.04778759996406734,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.31359899998642504,
+        0.31439730001147836,
+        0.32285090000368655
+      ],
+      "median_seconds": 0.31439730001147836,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1174606999848038,
+        0.10511830006726086,
+        0.10879339999519289
+      ],
+      "median_seconds": 0.10879339999519289,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.12333019997458905,
+        0.11053229996468872,
+        0.12853979994542897
+      ],
+      "median_seconds": 0.12333019997458905,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.10976949997711927,
+        0.10785699996631593,
+        0.1082311999052763
+      ],
+      "median_seconds": 0.1082311999052763,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016369996592402458,
+        0.0001596000511199236,
+        0.00015959993470460176
+      ],
+      "median_seconds": 0.0001596000511199236,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016689999029040337,
+        0.00017310003750026226,
+        0.00016409996896982193
+      ],
+      "median_seconds": 0.00016689999029040337,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016799999866634607,
+        0.00017909996677190065,
+        0.00016519997734576464
+      ],
+      "median_seconds": 0.00016799999866634607,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016470008995383978,
+        0.0001689000055193901,
+        0.00016379996668547392
+      ],
+      "median_seconds": 0.00016470008995383978,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00047530001029372215,
+        0.00044410000555217266,
+        0.0004406999796628952
+      ],
+      "median_seconds": 0.00044410000555217266,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0004759000148624182,
+        0.0004607000155374408,
+        0.00043979997280985117
+      ],
+      "median_seconds": 0.0004607000155374408,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00045849999878555536,
+        0.00045029993634670973,
+        0.00045249995309859514
+      ],
+      "median_seconds": 0.00045249995309859514,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0004547999706119299,
+        0.0004501000512391329,
+        0.0004506999393925071
+      ],
+      "median_seconds": 0.0004506999393925071,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.039414300001226366,
+        0.03735230001620948,
+        0.03749489993788302
+      ],
+      "median_seconds": 0.03749489993788302,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.022097700042650104,
+        0.02104030002374202,
+        0.021263399976305664
+      ],
+      "median_seconds": 0.021263399976305664,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.02114959992468357,
+        0.02059150009881705,
+        0.02390120003838092
+      ],
+      "median_seconds": 0.02114959992468357,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.020838199998252094,
+        0.021393199916929007,
+        0.02058680006302893
+      ],
+      "median_seconds": 0.020838199998252094,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.18755849997978657,
+        0.19208900001831353,
+        0.18467809993308038
+      ],
+      "median_seconds": 0.18755849997978657,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07036269991658628,
+        0.0666023000376299,
+        0.07143890007864684
+      ],
+      "median_seconds": 0.07036269991658628,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05056989996228367,
+        0.05230099998880178,
+        0.05836520006414503
+      ],
+      "median_seconds": 0.05230099998880178,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.052432999946177006,
+        0.05347439995966852,
+        0.05291779991239309
+      ],
+      "median_seconds": 0.05291779991239309,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.370437900070101,
+        0.3734271000139415,
+        0.3713327000150457
+      ],
+      "median_seconds": 0.3713327000150457,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.12938329996541142,
+        0.1215197000419721,
+        0.12017040001228452
+      ],
+      "median_seconds": 0.1215197000419721,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.11095389991533011,
+        0.11074590007774532,
+        0.10889189993031323
+      ],
+      "median_seconds": 0.11074590007774532,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.11168440000619739,
+        0.10973240004386753,
+        0.10782020003534853
+      ],
+      "median_seconds": 0.10973240004386753,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7808880000375211,
+        0.7864258999470621,
+        0.7624766000080854
+      ],
+      "median_seconds": 0.7808880000375211,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.23250410007312894,
+        0.2537218000506982,
+        0.22664249991066754
+      ],
+      "median_seconds": 0.23250410007312894,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.25294149992987514,
+        0.2475974999833852,
+        0.23458789999131113
+      ],
+      "median_seconds": 0.2475974999833852,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 20,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.23256960010621697,
+        0.23138020001351833,
+        0.22208300000056624
+      ],
+      "median_seconds": 0.23138020001351833,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00010380009189248085,
+        9.680003859102726e-05,
+        9.620003402233124e-05
+      ],
+      "median_seconds": 9.680003859102726e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00011530006304383278,
+        0.00010259996633976698,
+        0.00010050006676465273
+      ],
+      "median_seconds": 0.00010259996633976698,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00010489998385310173,
+        0.00010369997471570969,
+        0.00010279996786266565
+      ],
+      "median_seconds": 0.00010369997471570969,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00010329997166991234,
+        0.0001020999625325203,
+        0.00010119995567947626
+      ],
+      "median_seconds": 0.0001020999625325203,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00034989998675882816,
+        0.0003474999684840441,
+        0.0003554999129846692
+      ],
+      "median_seconds": 0.00034989998675882816,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00034909998066723347,
+        0.0003461999585852027,
+        0.00034609995782375336
+      ],
+      "median_seconds": 0.0003461999585852027,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.000354000017978251,
+        0.00034689996391534805,
+        0.0003469999646767974
+      ],
+      "median_seconds": 0.0003469999646767974,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0003494000993669033,
+        0.00034579995553940535,
+        0.0003496999852359295
+      ],
+      "median_seconds": 0.0003494000993669033,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.04066560009960085,
+        0.038650000002235174,
+        0.03759720001835376
+      ],
+      "median_seconds": 0.038650000002235174,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.029047899995930493,
+        0.028180999914184213,
+        0.02750160009600222
+      ],
+      "median_seconds": 0.028180999914184213,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.030121699906885624,
+        0.026385499979369342,
+        0.026469499920494854
+      ],
+      "median_seconds": 0.026469499920494854,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.026943700038827956,
+        0.025706900050863624,
+        0.025306400028057396
+      ],
+      "median_seconds": 0.025706900050863624,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.22142219997476786,
+        0.22218829998746514,
+        0.21941210003569722
+      ],
+      "median_seconds": 0.22142219997476786,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.09579729998949915,
+        0.0975847999798134,
+        0.10316359996795654
+      ],
+      "median_seconds": 0.0975847999798134,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0992547000059858,
+        0.09593940002378076,
+        0.09923330007586628
+      ],
+      "median_seconds": 0.09923330007586628,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.09617010003421456,
+        0.09440589998848736,
+        0.09466579998843372
+      ],
+      "median_seconds": 0.09466579998843372,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.4824914999771863,
+        0.43905659997835755,
+        0.4784084999701008
+      ],
+      "median_seconds": 0.4784084999701008,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.2007031999528408,
+        0.20776509994175285,
+        0.2140179000562057
+      ],
+      "median_seconds": 0.20776509994175285,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.19362669996917248,
+        0.1842719999840483,
+        0.18871480005327612
+      ],
+      "median_seconds": 0.18871480005327612,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.2102504000067711,
+        0.19243789999745786,
+        0.19572119996882975
+      ],
+      "median_seconds": 0.19572119996882975,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7909754000138491,
+        0.88662080001086,
+        0.8998337999219075
+      ],
+      "median_seconds": 0.88662080001086,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.38548400008585304,
+        0.37564139999449253,
+        0.40610169991850853
+      ],
+      "median_seconds": 0.38548400008585304,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.41651369992177933,
+        0.36930790008045733,
+        0.4114049000199884
+      ],
+      "median_seconds": 0.4114049000199884,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.38864720007404685,
+        0.3989237999776378,
+        0.41281120001804084
+      ],
+      "median_seconds": 0.3989237999776378,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00017110002227127552,
+        0.00016549997963011265,
+        0.00016439997125416994
+      ],
+      "median_seconds": 0.00016549997963011265,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00017319992184638977,
+        0.00016999989748001099,
+        0.00016789999790489674
+      ],
+      "median_seconds": 0.00016999989748001099,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00017809995915740728,
+        0.00016759999562054873,
+        0.00016739999409765005
+      ],
+      "median_seconds": 0.00016759999562054873,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0001735000405460596,
+        0.0001802999759092927,
+        0.00016820000018924475
+      ],
+      "median_seconds": 0.0001735000405460596,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0006973999552428722,
+        0.000664799939841032,
+        0.0006735000060871243
+      ],
+      "median_seconds": 0.0006735000060871243,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0007075999164953828,
+        0.0006788000464439392,
+        0.0006754000205546618
+      ],
+      "median_seconds": 0.0006788000464439392,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0006904000183567405,
+        0.000672800000756979,
+        0.0006698999786749482
+      ],
+      "median_seconds": 0.000672800000756979,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0006945000495761633,
+        0.0006779000395908952,
+        0.0006818999536335468
+      ],
+      "median_seconds": 0.0006818999536335468,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.08962840004824102,
+        0.08599569997750223,
+        0.08476579992566258
+      ],
+      "median_seconds": 0.08599569997750223,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.06091630004812032,
+        0.0535896000219509,
+        0.04942739999387413
+      ],
+      "median_seconds": 0.0535896000219509,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.054432100034318864,
+        0.06004010001197457,
+        0.052765400032512844
+      ],
+      "median_seconds": 0.054432100034318864,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05345010000746697,
+        0.054307400016114116,
+        0.05230189999565482
+      ],
+      "median_seconds": 0.05345010000746697,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.42300690000411123,
+        0.40023519995156676,
+        0.4098505999427289
+      ],
+      "median_seconds": 0.4098505999427289,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1847118999576196,
+        0.18094939994625747,
+        0.1801648000255227
+      ],
+      "median_seconds": 0.18094939994625747,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.18183740007225424,
+        0.17968459997791797,
+        0.18792130006477237
+      ],
+      "median_seconds": 0.18183740007225424,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.18409359990619123,
+        0.18101139995269477,
+        0.18261479993816465
+      ],
+      "median_seconds": 0.18261479993816465,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7989048999734223,
+        0.8305551999947056,
+        0.7992969000479206
+      ],
+      "median_seconds": 0.7992969000479206,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.38811219995841384,
+        0.3760958999628201,
+        0.3570123999379575
+      ],
+      "median_seconds": 0.3760958999628201,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.3863742999965325,
+        0.37977160001173615,
+        0.3678741999901831
+      ],
+      "median_seconds": 0.37977160001173615,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.3710449000354856,
+        0.39702260005287826,
+        0.36812759994063526
+      ],
+      "median_seconds": 0.3710449000354856,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        1.6145524999592453,
+        1.618258300004527,
+        1.624895800021477
+      ],
+      "median_seconds": 1.618258300004527,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7304386000614613,
+        0.7276262999512255,
+        0.7228043000213802
+      ],
+      "median_seconds": 0.7276262999512255,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7331707000266761,
+        0.7209904999472201,
+        0.7191476000007242
+      ],
+      "median_seconds": 0.7209904999472201,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "classification",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7234897000016645,
+        0.7296509000007063,
+        0.7383969000075012
+      ],
+      "median_seconds": 0.7296509000007063,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.059999138116837e-05,
+        8.470006287097931e-05,
+        8.459994569420815e-05
+      ],
+      "median_seconds": 8.470006287097931e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.259989019483328e-05,
+        8.999998681247234e-05,
+        8.899997919797897e-05
+      ],
+      "median_seconds": 8.999998681247234e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.26000066101551e-05,
+        8.919998072087765e-05,
+        8.919998072087765e-05
+      ],
+      "median_seconds": 8.919998072087765e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        9.009998757392168e-05,
+        8.849997539073229e-05,
+        8.849997539073229e-05
+      ],
+      "median_seconds": 8.849997539073229e-05,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0002413999754935503,
+        0.0002335000317543745,
+        0.0002332000294700265
+      ],
+      "median_seconds": 0.0002335000317543745,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00023989996407181025,
+        0.00025749998167157173,
+        0.00023459992371499538
+      ],
+      "median_seconds": 0.00023989996407181025,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0002473000204190612,
+        0.0002391999587416649,
+        0.0002356999320909381
+      ],
+      "median_seconds": 0.0002391999587416649,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0002493000356480479,
+        0.00023799994960427284,
+        0.00024189997930079699
+      ],
+      "median_seconds": 0.00024189997930079699,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.024247099994681776,
+        0.024053400033153594,
+        0.02466140000615269
+      ],
+      "median_seconds": 0.024247099994681776,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.017333900090306997,
+        0.017333499970845878,
+        0.016854500048793852
+      ],
+      "median_seconds": 0.017333499970845878,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.016901999944821,
+        0.017842700006440282,
+        0.017011600080877542
+      ],
+      "median_seconds": 0.017011600080877542,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.016546000028029084,
+        0.016774400020949543,
+        0.016691199969500303
+      ],
+      "median_seconds": 0.016691199969500303,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1291937999194488,
+        0.13418469997122884,
+        0.13240970007609576
+      ],
+      "median_seconds": 0.13240970007609576,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07099019992165267,
+        0.07292790000792593,
+        0.06998380005825311
+      ],
+      "median_seconds": 0.07099019992165267,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07178920006845146,
+        0.07244129991158843,
+        0.07009819999802858
+      ],
+      "median_seconds": 0.07178920006845146,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.07043229998089373,
+        0.070981299970299,
+        0.0711565000237897
+      ],
+      "median_seconds": 0.070981299970299,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.2656254000030458,
+        0.26701429998502135,
+        0.2622106000781059
+      ],
+      "median_seconds": 0.2656254000030458,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1465083999792114,
+        0.1366680000210181,
+        0.13489020010456443
+      ],
+      "median_seconds": 0.1366680000210181,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.14924090006388724,
+        0.13322489999700338,
+        0.13720420002937317
+      ],
+      "median_seconds": 0.13720420002937317,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.15092829999048263,
+        0.14216429996304214,
+        0.14156869996804744
+      ],
+      "median_seconds": 0.14216429996304214,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.5229611000977457,
+        0.5434441999532282,
+        0.5274158000247553
+      ],
+      "median_seconds": 0.5274158000247553,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.27864049992058426,
+        0.27631949994247407,
+        0.272777899983339
+      ],
+      "median_seconds": 0.27631949994247407,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.26486440002918243,
+        0.26709500001743436,
+        0.26836569991428405
+      ],
+      "median_seconds": 0.26709500001743436,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 4,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.26879699993878603,
+        0.27879270003177226,
+        0.27405510004609823
+      ],
+      "median_seconds": 0.27405510004609823,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00015959993470460176,
+        0.00017440004739910364,
+        0.0001545000122860074
+      ],
+      "median_seconds": 0.00015959993470460176,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016110006254166365,
+        0.00015810003969818354,
+        0.00015929993242025375
+      ],
+      "median_seconds": 0.00015929993242025375,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.00016700010746717453,
+        0.00015900004655122757,
+        0.00017369992565363646
+      ],
+      "median_seconds": 0.00016700010746717453,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0001580000389367342,
+        0.00015670002903789282,
+        0.0001577000366523862
+      ],
+      "median_seconds": 0.0001577000366523862,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0007307000923901796,
+        0.0007210000185295939,
+        0.0007031999994069338
+      ],
+      "median_seconds": 0.0007210000185295939,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0007287999615073204,
+        0.0007428000681102276,
+        0.0007053000153973699
+      ],
+      "median_seconds": 0.0007287999615073204,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0007333999965339899,
+        0.0007344000041484833,
+        0.0007495000027120113
+      ],
+      "median_seconds": 0.0007344000041484833,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.0007366000209003687,
+        0.0007220000261440873,
+        0.000708600040525198
+      ],
+      "median_seconds": 0.0007220000261440873,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.08188569999765605,
+        0.08341379999183118,
+        0.08132260001730174
+      ],
+      "median_seconds": 0.08188569999765605,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05404399998951703,
+        0.05225900001823902,
+        0.05335539998486638
+      ],
+      "median_seconds": 0.05335539998486638,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05341920000500977,
+        0.052153400029055774,
+        0.05177060002461076
+      ],
+      "median_seconds": 0.052153400029055774,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 100000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 2,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.05140679993201047,
+        0.051479000016115606,
+        0.05154380004387349
+      ],
+      "median_seconds": 0.051479000016115606,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.41452240000944585,
+        0.41880680003669113,
+        0.4211875000037253
+      ],
+      "median_seconds": 0.41880680003669113,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.19125340005848557,
+        0.18617139989510179,
+        0.1840182999148965
+      ],
+      "median_seconds": 0.18617139989510179,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1860959999030456,
+        0.1875843999441713,
+        0.1847148999804631
+      ],
+      "median_seconds": 0.1860959999030456,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 500000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 10,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.1841244000243023,
+        0.18258320004679263,
+        0.1860823999159038
+      ],
+      "median_seconds": 0.1841244000243023,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.8328320001019165,
+        0.8369646000210196,
+        0.8371012000134215
+      ],
+      "median_seconds": 0.8369646000210196,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.37602070008870214,
+        0.3759223000379279,
+        0.3641050000442192
+      ],
+      "median_seconds": 0.3759223000379279,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.36352800007443875,
+        0.3668177999788895,
+        0.3757039000047371
+      ],
+      "median_seconds": 0.3668177999788895,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 1000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.3742659999988973,
+        0.38011230004485697,
+        0.3831650000065565
+      ],
+      "median_seconds": 0.38011230004485697,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 1,
+      "workers_by_prediction_heuristic": 1,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        1.7657834999263287,
+        1.7330641000298783,
+        1.7519778000423685
+      ],
+      "median_seconds": 1.7519778000423685,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 8,
+      "workers_by_prediction_heuristic": 8,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7429003999568522,
+        0.7423284000251442,
+        0.7301663000835106
+      ],
+      "median_seconds": 0.7423284000251442,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 12,
+      "workers_by_prediction_heuristic": 12,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7318136000540107,
+        0.7416338999755681,
+        0.7242298999335617
+      ],
+      "median_seconds": 0.7318136000540107,
+      "parity_max_abs": 0.0
+    },
+    {
+      "task": "regression",
+      "features": 100,
+      "rows": 2000000,
+      "n_estimators": 12,
+      "n_candidates": 24,
+      "n_jobs_requested": 20,
+      "workers_by_prediction_heuristic": 20,
+      "warmup_calls_per_setting": 1,
+      "repeats": 3,
+      "seconds": [
+        0.7464615000644699,
+        0.7459530999185517,
+        0.7511008000001311
+      ],
+      "median_seconds": 0.7464615000644699,
+      "parity_max_abs": 0.0
+    }
+  ]
+}
